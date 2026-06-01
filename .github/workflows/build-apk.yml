@@ -1,0 +1,61 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Set up Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v2
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Web App
+        run: npm run build
+
+      - name: Setup Capacitor
+        run: |
+          npm install @capacitor/core @capacitor/android @capacitor/cli
+          npx cap init TeleDrive com.teledrive.app --web-dir dist
+          npx cap add android
+          npx cap sync android
+
+      - name: Delete Duplicate Output Files
+        run: |
+          # The vite build creates both dist/server.cjs and places web assets in dist/
+          # For the Android client app, we only need the web frontend inside Capacitor.
+          # Here we keep only frontend files, no backend server routes.
+          rm -f dist/server.cjs
+
+      - name: Build Android APK
+        working-directory: ./android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v3
+        with:
+          name: TeleDrive-App
+          path: android/app/build/outputs/apk/debug/app-debug.apk

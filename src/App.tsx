@@ -4,7 +4,7 @@
  */
 
 import { useState, useEffect } from "react";
-import { Cloud, Send, Cpu, Github, RefreshCw, ExternalLink } from "lucide-react";
+import { Cloud, Send, Cpu, Github, RefreshCw, ExternalLink, Globe } from "lucide-react";
 
 import GuidelineCard from "./components/GuidelineCard.jsx";
 import ConfigForm from "./components/ConfigForm.jsx";
@@ -14,8 +14,10 @@ import TransfersList from "./components/TransfersList.jsx";
 import TerminalLogs from "./components/TerminalLogs.jsx";
 import AutoTroubleshooter from "./components/AutoTroubleshooter.jsx";
 import { BotStatus, TransferItem, LogLine } from "./types.js";
+import { LanguageProvider, useLanguage } from "./contexts/LanguageContext.jsx";
 
-export default function App() {
+function AppContent() {
+  const { language, setLanguage, t } = useLanguage();
   const [status, setStatus] = useState<BotStatus>({
     isRunning: false,
     telegramConnected: false,
@@ -90,19 +92,19 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-sophisticated-dark text-[#E0E0E0] flex flex-col selection:bg-brand-orange selection:text-white" dir="rtl">
+    <div className="min-h-screen bg-sophisticated-dark text-[#E0E0E0] flex flex-col selection:bg-brand-orange selection:text-white" dir={language === 'fa' ? 'rtl' : 'ltr'}>
       
       {/* Premium Header */}
       <header id="app-header" className="h-20 border-b border-sophisticated-border bg-sophisticated-card flex items-center sticky top-0 z-50 transition-all">
-        <div className="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto w-full px-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-3.5 h-3.5 rounded-full bg-brand-green animate-pulse shadow-[0_0_8px_var(--color-brand-green)] shrink-0"></div>
             <div>
               <h1 className="text-base font-medium tracking-tight text-white flex items-center gap-2">
-                سنجاق طلایی <span className="text-brand-orange">ORCHESTRATOR</span>
+                {t("app_title")} <span className="text-brand-orange">ORCHESTRATOR</span>
                 <span className="text-[10px] font-mono text-[#555] bg-sophisticated-border-light/40 px-1.5 py-0.5 border border-sophisticated-border-light rounded-md">v4.0.2</span>
               </h1>
-              <p className="text-[10px] text-[#666] font-semibold mt-0.5">منتقل‌کننده هوشمند و تمام اتوماتیک فایل‌های تلگرام به فضای گوگل درایو ابری</p>
+              <p className="text-[10px] text-[#666] font-semibold mt-0.5">{t("app_subtitle")}</p>
             </div>
           </div>
 
@@ -112,18 +114,27 @@ export default function App() {
               onClick={fetchBackendData}
               disabled={isSyncing}
               className="flex items-center gap-2 text-[10px] text-[#888] bg-[#111] border border-sophisticated-border-light py-1.5 px-3 rounded-lg hover:bg-[#222] transition-colors cursor-pointer disabled:opacity-50"
-              title="همگام‌سازی دستی"
+              title={t("manual_sync")}
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin text-brand-green" : "text-[#555]"}`} />
-              <span className="font-semibold">{isSyncing ? "در حال دریافت آخرین وضعیت..." : "همگام‌سازی دستی"}</span>
+              <span className="font-semibold hidden sm:inline">{isSyncing ? t("syncing") : t("manual_sync")}</span>
             </button>
             
             <button 
               onClick={() => window.open(window.location.href, '_blank')}
               className="p-2 bg-sophisticated-card-hover hover:bg-black border border-sophisticated-border-light rounded-lg text-[#555] hover:text-[#fff] transition-colors"
-              title="باز کردن در مرورگر جدید (برای احراز هویت)"
+              title={t("open_new_tab")}
             >
               <ExternalLink className="w-4 h-4" />
+            </button>
+
+            <button 
+              onClick={() => setLanguage(language === 'fa' ? 'en' : 'fa')}
+              className="p-2 flex items-center justify-center gap-1 bg-sophisticated-card-hover hover:bg-black border border-brand-orange/50 rounded-lg text-brand-orange transition-colors"
+              title="Toggle Language"
+            >
+              <Globe className="w-4 h-4" />
+              <span className="text-[10px] font-bold uppercase">{language}</span>
             </button>
 
             <a 
@@ -144,11 +155,11 @@ export default function App() {
         {/* Status bar description card */}
         <div className="bg-sophisticated-card border border-sophisticated-border-light rounded-sm p-6 mb-8 space-y-2.5 shadow-sm">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] uppercase tracking-widest text-brand-orange font-bold">Cloud Automation Active</span>
+            <span className="text-[10px] uppercase tracking-widest text-brand-orange font-bold">{t("cloud_active")}</span>
           </div>
-          <h2 className="text-sm font-bold text-white">سامانه تمام اتوماتیک بایگانی فایل‌های تلگرام بدون انقضا و بدون نیاز به روشن نگه داشتن سیستم شما!</h2>
+          <h2 className="text-sm font-bold text-white">{t("hero_title")}</h2>
           <p className="text-xs text-[#888] leading-relaxed max-w-5xl">
-            دیگر نیازی به استفاده از سیستم‌های دستی، دانلود و آپلود مجدد یا باز نگه داشتن تب‌های گوگل کولب نیست. این پنل ابری به صورت **۲۴ ساعته آنلاین است**؛ با بهره‌گیری از پروتکل MTProto محدودیت دانلود ۲۰ مگابایت ربات‌های تلگرامی را دور زده و فایل‌های شما را با بالاترین سرعت مستقیماً تا سقف حجم هر فایل **۲ گیگابایت** به گوگل درایو شخصی شما منتقل می‌کند.
+            {t("hero_desc")}
           </p>
         </div>
 
@@ -189,13 +200,21 @@ export default function App() {
 
       {/* Humble Footer */}
       <footer id="app-footer" className="h-12 bg-[#000] border-t border-sophisticated-border flex items-center px-6 justify-between text-[10px] font-medium tracking-widest text-[#444] uppercase">
-        <div>Engine Status: Nominal</div>
+        <div>{t("footer_status")}</div>
         <div className="flex items-center space-x-6 space-x-reverse">
-          <span>نه نیازی به سیستم، نه کنترل دستی</span>
+          <span>{t("footer_desc")}</span>
           <span className="text-brand-orange">Cloud Automated Instance</span>
         </div>
       </footer>
 
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 }

@@ -1,4 +1,7 @@
 # Telegram to Google Drive Uploader 🚀
+## (منتقل‌کننده تلگرام به درایو)
+
+**Automatic MTProto Telegram file transfer to Google Drive. No proxy limits. PWA & Android Direct Build support!**
 
 **انتقال خودکار فایل‌های تلگرام به گوگل درایو با پروتکل MTProto بدون محدودیت دانلود**
 
@@ -6,61 +9,58 @@
 [![Node.js](https://img.shields.io/badge/Node.js-v18+-blue.svg)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/React-19-blue.svg)](https://react.dev/)
 
-این پروژه یک وب‌اپلیکیشن کامل برای انتقال خودکار و مستقیم فایل‌ها از تلگرام (از طریق ربات/MTProto) به حساب شخصی گوگل درایو شماست. با استفاده از این ابزار، محدودیت‌های رایج حجم فایل تلگرام را دور زده و بدون نیاز به دانلود دستی، به صورت سرور-به-سرور فایل‌های خود را به فضای ابری امن گوگل درایو منتقل کنید.
+[**🇮🇷 نسخه فارسی**](#فارسی) | [**🇬🇧 English Version**](#english)
 
-## ✨ ویژگی‌ها (Features)
+---
 
-- **بدون دغدغه دانلود**: مستقیم فایل را با محدودیت‌های بالای پروتکل MTProto منتقل کنید.
-- **پنل مدیریت تحت وب**: دارای رابط کاربری جذاب و حرفه‌ای با `React` و `TailwindCSS` برای تنظیم توکن‌ها و دیدن وضعیت.
+<a name="english"></a>
+## 🇬🇧 English
+
+This project is a fully-automated, server-side web application to act as a bridge between Telegram (via MTProto) and your personal Google Drive. Bypass standard bot API restrictions (like the 20MB limit) and transfer huge files seamlessly.
+
+### ✨ Features
+- **MTProto Protocol:** Transfer files up to 2GB directly!
+- **Bilingual UI (English & Persian):** Instantly switch languages directly in the panel.
+- **PWA Ready:** Install it directly on your Android phone from the browser.
+- **Real-time Logs:** See bot status and live logs with our beautifully crafted React Dashboard.
+- **Free `.apk` File Builder:** Automatically compiles standard Android App (.apk) variants via GitHub actions!
+
+### 📱 Get Android App (.apk) via GitHub Actions!
+Because users love Android Apps:
+1. **Fork** this repository.
+2. Go to the **Actions** tab in your GitHub repository and enable workflows.
+3. Once you push code or trigger the **"Build Android APK"** action, GitHub will run Capacitor and build a `TeleDrive-App.apk` for you automatically.
+4. Download the generated `.apk` from the action's **Artifacts** below the run summary!
+
+---
+
+<a name="فارسی"></a>
+## 🇮🇷 راهنمای فارسی
+
+این پروژه یک وب‌اپلیکیشن کامل برای انتقال خودکار و مستقیم فایل‌ها از تلگرام (از طریق ربات/MTProto) به حساب شخصی گوگل درایو شماست. با این ابزار، بدون نیاز به دانلود فایل روی سیستم شخصی خودشان و محدودیت‌های رایج حجم، مستقیماً فایل را به فضای ابری گوگل ارسال کنید.
+
+### ✨ ویژگی‌ها (Features)
+
+- **بدون دغدغه دانلود**: دور زدن محدودیت ۲۰ مگابایت، پشتیبانی از فایل تا سقف ۲ گیگابایت برای هر قطعه با بالاترین سرعت (MTProto).
+- **دو زبانه (انگلیسی/فارسی)**: امکان تغییر زبان به صورت زنده در خود اپلیکیشن.
+- **پشتیبانی از PWA**: می‌توانید نسخه وب این سایت را همانند یک برنامه‌ روی گوشی نصب کنید.
 - **گزارش لحظه‌ای (Real-time Logs)**: نمایش زنده وضعیت ربات و لاگ‌های انتقال درون مرورگر.
-- **پشتیبانی از OAuth**: امکان استفاده از سرویس اکانت (Service Account) یا اتصال مستقیم حساب کاربری (User OAuth) در گوگل کلود.
-- **آمار و داشبورد**: نمودار آنلاین میزان انتقال داده‌ها در طول روز مشخص.
-- **آفلاین نمی‌شود**: مجهز به لاگیک نگهداری دیتاها، حتی اگر سرور مجدداً راه‌اندازی شود توکن‌های شما (به شکل امن) حفظ شده و ربات فوراً آماده به کار است.
 
-## 🚀 شروع سریع (Quick Start)
+### 📱 ساخت خودکار فایل نصب اندروید (.apk)
+بر اساس درخواست شما برای داشتن فایل `.apk`:
+۱. این مخزن (Repository) را روی اکانت خود **Fork** کنید.
+۲. به تب **Actions** گیت‌هاب رفته و وُرک‌فلو‌ها را فعال کنید.
+۳. در بخشی به نام **Build Android APK** شما می‌توانید به صورت کاملا رایگان، گیت‌هاب را مجبور کنید که کدهای شما را به برنامه اندروید تبدیل کند!
+۴. پس از اتمام پردازش در همان صفحه، در قسمت **Artifacts** می‌توانید فایل `.apk` نهایی خود را برای دانلود قرار دهید!
 
-### 1️⃣ پیش‌نیازها
-مطمئن شوید که `Node.js` نسخه ۱۸ به بالا در سیستم شما نصب است.
-
-### 2️⃣ نصب و راه‌اندازی
-ابتدا مخزن را کلون کرده و پکیج‌ها را نصب করুন:
-
+### 🚀 شروع سریع (Quick Start)
 ```bash
 git clone https://github.com/yourusername/telegram-gdrive-uploader.git
 cd telegram-gdrive-uploader
 npm install
-```
-
-### 3️⃣ اجرای سرور توسعه (Dev Server)
-
-```bash
 npm run dev
 ```
 
-وب‌سایت در آدرس `http://localhost:3000` در دسترس خواهد بود.
-
-### 4️⃣ بیلد برای پروداکشن
-
-```bash
-npm run build
-npm start
-```
-
-## ⚙️ نحوه پیکربندی (Configuration)
-
-۱. وارد وب‌سایت در حال اجرا (localhost) شوید.
-۲. در فرم **تنظیمات ربات** مواردی مثل `Bot Token`، شناسه پوشه گوکل درایو (`Folder ID`) و کلیدهای احراز هویت را درج کنید.
-۳. می‌توانید از طریق Google Cloud Console > Credentials یک کلاینت ایدی و سکرت (Client ID & Secret) با دسترسی Drive API بسازید. آموزش مفصل استخراج OAuth Credentials داخل خود پنل درج شده است!
-
-## 📸 تصاویری از محیط برنامه
-
-*شما می‌توانید تصاویری از پنل مدیریت جذاب این سامانه را در گیت‌هاب قرار دهید تا جذابیت مخزن دوچندان شود.*
-
-## 🤝 مشارکت کدهای باز (Contributing)
-ما از مشارکت‌های شما خوشحال می‌شویم! اگر دوست دارید کدی اضافه کنید، لطفاً یک Pull Request به انضمام توضیحات تغییرات ارسال کنید. اگر باگی مشاهده کردید در تب Issues به ما اطلاع دهید.
-
-## 🌟 حمایت
+## 🌟 حمایت (Support)
 اگر این پروژه برای شما مفید بود، دادن **ستاره (Star)** در گیت‌هاب به ما انگیزه بسیار بزرگی برای ادامه راه می‌دهد! ⭐
-
-## 🏷 لایسنس
-این پروژه تحت لایسنس MIT منتشر شده است. استفاده آزادانه در پروژه‌های شخصی و تجاری بلامانع است.
+If you liked this project, please consider giving a **Star**!
