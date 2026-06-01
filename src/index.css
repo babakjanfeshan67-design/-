@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand-orange: #F27D26;
+  --color-brand-green: #00FF41;
+  --color-sophisticated-dark: #050505;
+  --color-sophisticated-card: #0A0A0A;
+  --color-sophisticated-card-hover: #111111;
+  --color-sophisticated-border: #222222;
+  --color-sophisticated-border-light: #1a1a1a;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-sophisticated-dark);
+  color: #E0E0E0;
+}
+
+/* Custom selection styling */
+::selection {
+  background-color: var(--color-brand-orange);
+  color: #ffffff;
+}
+
+

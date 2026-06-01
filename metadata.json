@@ -1,0 +1,6 @@
+{
+  "name": "Telegram to Google Drive Uploader",
+  "description": "انتقال خودکار فایل‌های تلگرام به گوگل درایو با پروتکل MTProto بدون محدودیت دانلود",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
